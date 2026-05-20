@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1080" role="img" aria-label="Cinema meme template">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#111"/>
+      <stop offset=".5" stop-color="#1b1b1b"/>
+      <stop offset="1" stop-color="#ffd21a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+  <rect width="720" height="1080" fill="url(#bg)"/>
+  <circle cx="360" cy="486" r="270" fill="#ffd21a" opacity=".14"/>
+  <g filter="url(#shadow)">
+    <rect x="102" y="246" width="516" height="360" rx="20" fill="#111" stroke="#ffd21a" stroke-width="10"/>
+    <path d="M110 322h500" stroke="#ffd21a" stroke-width="64" stroke-dasharray="72 32"/>
+    <path d="M174 246 278 322M314 246l104 76M454 246l104 76" stroke="#111" stroke-width="16"/>
+    <text x="360" y="490" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="72" fill="#fff">BGM</text>
+    <text x="360" y="562" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="46" fill="#ffd21a">STARTS</text>
+  </g>
+  <path d="M222 770c80-42 196-42 276 0" stroke="#111" stroke-width="34" stroke-linecap="round"/>
+  <path d="M232 766c76-30 180-30 256 0" stroke="#ff4f9a" stroke-width="12" stroke-linecap="round"/>
+  <text x="360" y="902" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="54" fill="#111">MASS ENTRY</text>
+</svg>

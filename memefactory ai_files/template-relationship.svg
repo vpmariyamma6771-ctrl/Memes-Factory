@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1080" role="img" aria-label="Relationship meme template">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ff4f9a"/>
+      <stop offset=".42" stop-color="#101010"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="720" height="1080" fill="url(#bg)"/>
+  <circle cx="110" cy="140" r="90" fill="#ffd21a" opacity=".3"/>
+  <circle cx="618" cy="894" r="150" fill="#39d9ff" opacity=".15"/>
+  <rect x="86" y="178" width="548" height="724" rx="34" fill="#111" stroke="#ffd21a" stroke-width="8" filter="url(#shadow)"/>
+  <rect x="130" y="250" width="330" height="86" rx="24" fill="#262626"/>
+  <text x="158" y="306" font-family="Arial Black, Impact, sans-serif" font-size="28" fill="#fff">Where are you?</text>
+  <rect x="252" y="382" width="338" height="86" rx="24" fill="#ffd21a"/>
+  <text x="286" y="438" font-family="Arial Black, Impact, sans-serif" font-size="28" fill="#111">typing...</text>
+  <rect x="130" y="520" width="420" height="86" rx="24" fill="#262626"/>
+  <text x="158" y="576" font-family="Arial Black, Impact, sans-serif" font-size="28" fill="#fff">Still typing?</text>
+  <rect x="386" y="654" width="160" height="86" rx="24" fill="#ffd21a"/>
+  <text x="433" y="710" font-family="Arial Black, Impact, sans-serif" font-size="31" fill="#111">OK</text>
+  <text x="360" y="842" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="44" fill="#fff">5 MINUTES LATER</text>
+</svg>

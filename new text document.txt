@@ -1,0 +1,100 @@
+const categories = [
+  { id: "school", label: "School" },
+  { id: "village", label: "Village" },
+  { id: "gym", label: "Gym" },
+  { id: "relationship", label: "Love jokes" },
+  { id: "gaming", label: "Gaming" },
+  { id: "cinema", label: "Movies" },
+  { id: "reaction", label: "Reactions" }
+];
+
+const templates = [
+  {
+    id: "school",
+    title: "School Test",
+    category: "school",
+    image: "assets/template-school.svg",
+    trend: "#SchoolTest",
+    premium: false,
+    captions: {
+      en: { top: "WHEN TEACHER SAYS TEST", bottom: "MY BRAIN STOPS WORKING" },
+      te: { top: "టీచర్ టెస్ట్ అన్నప్పుడు", bottom: "నా బ్రెయిన్ ఆగిపోతుంది" }
+    }
+  },
+  {
+    id: "village",
+    title: "Village News",
+    category: "village",
+    image: "assets/template-village.svg",
+    trend: "#VillageFun",
+    premium: false,
+    captions: {
+      en: { top: "ONE TEA AT THE SHOP", bottom: "AND THE WHOLE VILLAGE KNOWS" },
+      te: { top: "టీ షాప్ లో ఒక్క టీ", bottom: "ఊరు మొత్తం న్యూస్ తెలుసుకుంటుంది" }
+    }
+  },
+  {
+    id: "gym",
+    title: "Gym Day",
+    category: "gym",
+    image: "assets/template-gym.svg",
+    trend: "#GymFun",
+    premium: true,
+    captions: {
+      en: { top: "TRAINER SAID LEG DAY", bottom: "I WANT TO GO HOME" },
+      te: { top: "ట్రైనర్ లెగ్ డే అన్నాడు", bottom: "నాకు ఇంటికి వెళ్లాలి" }
+    }
+  },
+  {
+    id: "relationship",
+    title: "Chat Reply",
+    category: "relationship",
+    image: "assets/template-relationship.svg",
+    trend: "#ChatReply",
+    premium: false,
+    captions: {
+      en: { top: "TYPING FOR 5 MINUTES", bottom: "FINAL REPLY: OK" },
+      te: { top: "ఐదు నిమిషాలు టైప్ చేసింది", bottom: "చివరికి OK పంపింది" }
+    }
+  },
+  {
+    id: "gaming",
+    title: "Game Lag",
+    category: "gaming",
+    image: "assets/template-gaming.svg",
+    trend: "#GameLag",
+    premium: true,
+    captions: {
+      en: { top: "PING IS 999", bottom: "BUT I STILL SAY I CAN WIN" },
+      te: { top: "పింగ్ 999", bottom: "అయినా గెలుస్తా అంటాను" }
+    }
+  },
+  {
+    id: "cinema",
+    title: "Movie Entry",
+    category: "cinema",
+    image: "assets/template-cinema.svg",
+    trend: "#MovieHero",
+    premium: true,
+    captions: {
+      en: { top: "WHEN THE MUSIC STARTS", bottom: "I FEEL LIKE A HERO" },
+      te: { top: "మ్యూజిక్ స్టార్ట్ అయితే", bottom: "నేనే హీరోలా ఫీల్ అవుతాను" }
+    }
+  },
+  {
+    id: "reaction",
+    title: "Funny Reaction",
+    category: "reaction",
+    image: "assets/template-reaction.svg",
+    trend: "#FunnyReaction",
+    premium: false,
+    captions: {
+      en: { top: "WHEN THEY SAY TRUST ME", bottom: "MY FACE SAYS NO" },
+      te: { top: "నన్ను నమ్ము అన్నప్పుడు", bottom: "నా ఫేస్ NO అంటుంది" }
+    }
+  }
+];
+
+const captionBank = {
+  funny: {
+    en: [

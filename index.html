@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<!-- saved from url=(0094)file:///C:/Users/villa/Documents/Codex/2026-05-20/create-a-modern-ai-meme-generator/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffd21a">
+    <title>MemeFactory AI</title>
+    <link rel="manifest" href="file:///C:/Users/villa/Documents/Codex/2026-05-20/create-a-modern-ai-meme-generator/manifest.json">
+    <link rel="stylesheet" href="./MemeFactory AI_files/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-view-target="create" aria-label="Open MemeFactory AI creator">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-bolt"></use></svg>
+          </span>
+          <span>
+            <span class="brand-title">MemeFactory AI</span>
+            <span class="brand-subtitle">easy meme maker</span>
+          </span>
+        </button>
+        <div class="top-actions">
+          <button class="credit-pill" type="button" title="Credits">
+            <svg class="icon"><use href="#icon-sparkles"></use></svg>
+            <span id="creditCount">42</span>
+          </button>
+          <button class="icon-button" type="button" title="Profile" data-view-target="profile" aria-label="Open profile">
+            <svg class="icon"><use href="#icon-user"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" id="view-create" aria-labelledby="createTitle">
+          <div class="create-hero">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h1 id="createTitle">Make a meme fast</h1>
+            </div>
+            <button class="primary-button" id="generateCaption" type="button">
+              <svg class="icon"><use href="#icon-wand"></use></svg>
+              Get caption
+            </button>
+          </div>
+
+          <section class="stage-card" aria-label="Meme editor">
+            <div class="stage-toolbar">
+              <label class="mini-upload" for="mediaInput">
+                <svg class="icon"><use href="#icon-upload"></use></svg>
+                Upload
+              </label>
+              <input id="mediaInput" type="file" accept="image/*,video/*">
+              <button class="icon-button dark" id="shuffleTemplate" type="button" title="New template" aria-label="New template">
+                <svg class="icon"><use href="#icon-refresh"></use></svg>
+              </button>
+              <button class="icon-button dark" id="saveDraft" type="button" title="Save meme" aria-label="Save meme">
+                <svg class="icon"><use href="#icon-bookmark"></use></svg>
+              </button>
+            </div>
+
+            <div class="meme-stage watermark-on format-shorts" id="memeStage">
+              <div class="media-layer" id="mediaLayer">
+                <img id="templateMedia" src="./MemeFactory AI_files/template-school.svg" alt="Selected meme template">
+                <img id="previewImage" alt="Uploaded meme media">
+                <video id="previewVideo" playsinline="" muted="" loop="" controls=""></video>
+              </div>
+              <div class="scanline" aria-hidden="true"></div>
+              <div class="meme-text meme-top" id="topOverlay" contenteditable="true" spellcheck="false">WHEN TEACHER SAYS TEST</div>
+              <div class="meme-text meme-bottom" id="bottomOverlay" contenteditable="true" spellcheck="false">MY BRAIN STOPS WORKING</div>
+              <div class="watermark" id="watermark">MemeFactory AI</div>
+            </div>
+          </section>
+
+          <section class="tool-panel" aria-label="AI meme controls">
+            <div class="control-row">
+              <div>
+                <label class="control-label" for="languageSelect">Language</label>
+                <div class="segmented" id="languageSelect" role="group" aria-label="Language">
+                  <button class="segment active" type="button" data-language="en">English</button>
+                  <button class="segment" type="button" data-language="te">Telugu</button>
+                </div>
+              </div>
+              <div>
+                <label class="control-label" for="modeSelect">Caption style</label>
+                <div class="segmented compact" id="modeSelect" role="group" aria-label="AI mode">
+                  <button class="segment active" type="button" data-mode="funny">Funny</button>
+                  <button class="segment" type="button" data-mode="roast">Roast</button>
+                  <button class="segment" type="button" data-mode="emotional">Emotion</button>
+                  <button class="segment" type="button" data-mode="sigma">Sigma</button>
+                  <button class="segment" type="button" data-mode="teluguPunch">Telugu</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="control-label">Category</label>
+              <div class="chip-grid" id="categoryChips" aria-label="Meme categories">
+      <button class="chip active" type="button" data-category="school">
+        School
+      </button>
+    
+      <button class="chip " type="button" data-category="village">
+        Village
+      </button>
+    
+      <button class="chip " type="button" data-category="gym">
+        Gym
+      </button>
+    
+      <button class="chip " type="button" data-category="relationship">
+        Love jokes
+      </button>
+    
+      <button class="chip " type="button" data-category="gaming">
+        Gaming
+      </button>
+    
+      <button class="chip " type="button" data-category="cinema">
+        Movies
+      </button>
+    
+      <button class="chip " type="button" data-category="reaction">
+        Reactions
+      </button>
+    </div>
+            </div>
+
+            <div class="text-editor-grid">
+              <label>
+                <span class="control-label">Top text</span>
+                <textarea id="topText" rows="2">WHEN TEACHER SAYS TEST</textarea>
+              </label>
+              <label>
+                <span class="control-label">Bottom text</span>
+                <textarea id="bottomText" rows="2">MY BRAIN STOPS WORKING</textarea>
+              </label>
+            </div>
+
+            <div>
+              <label class="control-label">Export format</label>
+              <div class="format-grid" id="formatOptions">
+                <button class="format-option active" type="button" data-format="shorts">
+                  <svg class="icon"><use href="#icon-play-rect"></use></svg>
+                  YouTube Shorts
+                </button>
+                <button class="format-option" type="button" data-format="reels">
+                  <svg class="icon"><use href="#icon-video"></use></svg>
+                  Instagram Reels
+                </button>
+                <button class="format-option" type="button" data-format="square">
+                  <svg class="icon"><use href="#icon-square"></use></svg>
+                  Square
+                </button>
+              </div>
+            </div>
+
+            <div class="hashtag-card">
+              <div class="panel-title">
+                <span>Trending hashtags</span>
+                <button class="icon-button dark" id="refreshTags" type="button" title="Generate hashtags" aria-label="Generate hashtags">
+                  <svg class="icon"><use href="#icon-hash"></use></svg>
+                </button>
+              </div>
+              <div class="hashtag-list" id="hashtagList"><span class="hashtag">#MemeFactoryAI</span><span class="hashtag">#PopularMeme</span><span class="hashtag">#SchoolMemes</span><span class="hashtag">#TestMemes</span><span class="hashtag">#StudentLife</span><span class="hashtag">#FunnyMemes</span><span class="hashtag">#DailyLaugh</span><span class="hashtag">#SchoolTest</span><span class="hashtag">#Shorts</span></div>
+            </div>
+
+            <div class="audio-card">
+              <div class="panel-title">
+                <span>Meme audio</span>
+                <button class="icon-button dark" id="previewAudio" type="button" title="Play sound" aria-label="Play sound">
+                  <svg class="icon"><use href="#icon-play-rect"></use></svg>
+                </button>
+              </div>
+              <div class="audio-now">
+                <div class="audio-dot" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-music"></use></svg>
+                </div>
+                <div>
+                  <strong id="audioName">No sound yet</strong>
+                  <p id="audioHint">Upload a photo and a matching sound will be added.</p>
+                </div>
+              </div>
+              <div class="audio-actions">
+                <button class="secondary-button" id="changeAudio" type="button">
+                  <svg class="icon"><use href="#icon-refresh"></use></svg>
+                  Change sound
+                </button>
+                <label class="switch" aria-label="Add audio">
+                  <input id="audioToggle" type="checkbox">
+                  <span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="video-preview-card" id="videoPreviewCard">
+              <div class="panel-title">
+                <span>Video preview</span>
+              </div>
+              <div class="video-preview-box">
+                <video id="finalVideoPreview" playsinline="" controls=""></video>
+                <div class="preview-empty" id="videoPreviewEmpty">
+                  Upload a photo, then tap preview.
+                </div>
+              </div>
+              <div class="preview-actions">
+                <button class="primary-button" id="makeVideoPreview" type="button">
+                  <svg class="icon"><use href="#icon-video"></use></svg>
+                  Preview video
+                </button>
+                <p id="videoPreviewStatus">The preview will include your meme text and sound.</p>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <span class="control-label">Watermark</span>
+                <p>Show the app name on your meme.</p>
+              </div>
+              <label class="switch" aria-label="Toggle watermark">
+                <input id="watermarkToggle" type="checkbox" checked="">
+                <span></span>
+              </label>
+            </div>
+
+            <div class="action-grid">
+              <button class="secondary-button" id="exportMeme" type="button">
+                <svg class="icon"><use href="#icon-download"></use></svg>
+                Download
+              </button>
+              <button class="primary-button" id="shareMeme" type="button">
+                <svg class="icon"><use href="#icon-share"></use></svg>
+                Share
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-templates" aria-labelledby="templateTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Templates</p>
+              <h2 id="templateTitle">Today’s popular memes</h2>
+            </div>
+            <span class="live-badge">
+              <svg class="icon"><use href="#icon-flame"></use></svg>
+              Live
+            </span>
+          </div>
+          <div class="daily-strip" id="dailyTrending">
+    <button class="daily-card" type="button" data-template="school">
+      <img src="./MemeFactory AI_files/template-school.svg" alt="School Test template" loading="lazy">
+      <span class="daily-meta">
+        <strong>School Test</strong>
+        <span>#SchoolTest · School</span>
+      </span>
+    </button>
+  
+    <button class="daily-card" type="button" data-template="village">
+      <img src="./MemeFactory AI_files/template-village.svg" alt="Village News template" loading="lazy">
+      <span class="daily-meta">
+        <strong>Village News</strong>
+        <span>#VillageFun · Village</span>
+      </span>
+    </button>
+  
+    <button class="daily-card" type="button" data-template="gym">
+      <img src="./MemeFactory AI_files/template-gym.svg" alt="Gym Day template" loading="lazy">
+      <span class="daily-meta">
+        <strong>Gym Day</strong>
+        <span>#GymFun · Gym</span>
+      </span>
+    </button>
+  
+    <button class="daily-card" type="button" data-template="relationship">
+      <img src="./MemeFactory AI_files/template-relationship.svg" alt="Chat Reply template" loading="lazy">
+      <span class="daily-meta">
+        <strong>Chat Reply</strong>
+        <span>#ChatReply · Love jokes</span>
+      </span>
+    </button>
+  </div>
+          <div class="section-heading tight">
+            <h2>Choose a type</h2>
+          </div>
+          <div class="template-grid" id="templateGrid">
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-school.svg" alt="School Test template" loading="lazy">
+        
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>School Test</strong>
+          <span>School</span>
+        </div>
+        <button type="button" data-template="school">Use this</button>
+      </div>
+    </article>
+  
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-village.svg" alt="Village News template" loading="lazy">
+        
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>Village News</strong>
+          <span>Village</span>
+        </div>
+        <button type="button" data-template="village">Use this</button>
+      </div>
+    </article>
+  
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-gym.svg" alt="Gym Day template" loading="lazy">
+        <span class="premium-tag">Premium</span>
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>Gym Day</strong>
+          <span>Gym</span>
+        </div>
+        <button type="button" data-template="gym">Use this</button>
+      </div>
+    </article>
+  
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-relationship.svg" alt="Chat Reply template" loading="lazy">
+        
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>Chat Reply</strong>
+          <span>Love jokes</span>
+        </div>
+        <button type="button" data-template="relationship">Use this</button>
+      </div>
+    </article>
+  
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-gaming.svg" alt="Game Lag template" loading="lazy">
+        <span class="premium-tag">Premium</span>
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>Game Lag</strong>
+          <span>Gaming</span>
+        </div>
+        <button type="button" data-template="gaming">Use this</button>
+      </div>
+    </article>
+  
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-cinema.svg" alt="Movie Entry template" loading="lazy">
+        <span class="premium-tag">Premium</span>
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>Movie Entry</strong>
+          <span>Movies</span>
+        </div>
+        <button type="button" data-template="cinema">Use this</button>
+      </div>
+    </article>
+  
+    <article class="template-card">
+      <div class="template-thumb">
+        <img src="./MemeFactory AI_files/template-reaction.svg" alt="Funny Reaction template" loading="lazy">
+        
+      </div>
+      <div class="template-meta">
+        <div>
+          <strong>Funny Reaction</strong>
+          <span>Reactions</span>
+        </div>
+        <button type="button" data-template="reaction">Use this</button>
+      </div>
+    </article>
+  </div>
+        </section>
+
+        <section class="view" id="view-feed" aria-labelledby="feedTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Feed</p>
+              <h2 id="feedTitle">Popular meme feed</h2>
+            </div>
+            <button class="icon-button dark" id="remixFeed" type="button" title="Refresh feed" aria-label="Refresh feed">
+              <svg class="icon"><use href="#icon-refresh"></use></svg>
+            </button>
+          </div>
+          <div class="feed-list" id="feedList">
+      <article class="feed-card">
+        <div class="feed-visual">
+          <img src="./MemeFactory AI_files/template-gaming.svg" alt="Game Lag viral meme" loading="lazy">
+          <div class="feed-caption">BUT I STILL SAY I CAN WIN</div>
+        </div>
+        <div class="feed-meta">
+          <div>
+            <strong>PING IS 999</strong>
+            <span>#GameLag · Gaming</span>
+          </div>
+          <div class="feed-actions">
+            <div class="metric-row">
+              <span>1.2M views</span>
+              <span>22K shares</span>
+            </div>
+            <button class="draft-action" type="button" data-template="gaming">Use this</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="feed-card">
+        <div class="feed-visual">
+          <img src="./MemeFactory AI_files/template-cinema.svg" alt="Movie Entry viral meme" loading="lazy">
+          <div class="feed-caption">నేనే హీరోలా ఫీల్ అవుతాను</div>
+        </div>
+        <div class="feed-meta">
+          <div>
+            <strong>మ్యూజిక్ స్టార్ట్ అయితే</strong>
+            <span>#MovieHero · Movies</span>
+          </div>
+          <div class="feed-actions">
+            <div class="metric-row">
+              <span>884K views</span>
+              <span>30K shares</span>
+            </div>
+            <button class="draft-action" type="button" data-template="cinema">Use this</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="feed-card">
+        <div class="feed-visual">
+          <img src="./MemeFactory AI_files/template-reaction.svg" alt="Funny Reaction viral meme" loading="lazy">
+          <div class="feed-caption">MY FACE SAYS NO</div>
+        </div>
+        <div class="feed-meta">
+          <div>
+            <strong>WHEN THEY SAY TRUST ME</strong>
+            <span>#FunnyReaction · Reactions</span>
+          </div>
+          <div class="feed-actions">
+            <div class="metric-row">
+              <span>642K views</span>
+              <span>38K shares</span>
+            </div>
+            <button class="draft-action" type="button" data-template="reaction">Use this</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="feed-card">
+        <div class="feed-visual">
+          <img src="./MemeFactory AI_files/template-relationship.svg" alt="Chat Reply viral meme" loading="lazy">
+          <div class="feed-caption">చివరికి OK పంపింది</div>
+        </div>
+        <div class="feed-meta">
+          <div>
+            <strong>ఐదు నిమిషాలు టైప్ చేసింది</strong>
+            <span>#ChatReply · Love jokes</span>
+          </div>
+          <div class="feed-actions">
+            <div class="metric-row">
+              <span>419K views</span>
+              <span>46K shares</span>
+            </div>
+            <button class="draft-action" type="button" data-template="relationship">Use this</button>
+          </div>
+        </div>
+      </article>
+    
+      <article class="feed-card">
+        <div class="feed-visual">
+          <img src="./MemeFactory AI_files/template-village.svg" alt="Village News viral meme" loading="lazy">
+          <div class="feed-caption">AND THE WHOLE VILLAGE KNOWS</div>
+        </div>
+        <div class="feed-meta">
+          <div>
+            <strong>ONE TEA AT THE SHOP</strong>
+            <span>#VillageFun · Village</span>
+          </div>
+          <div class="feed-actions">
+            <div class="metric-row">
+              <span>302K views</span>
+              <span>54K shares</span>
+            </div>
+            <button class="draft-action" type="button" data-template="village">Use this</button>
+          </div>
+        </div>
+      </article>
+    </div>
+        </section>
+
+        <section class="view" id="view-profile" aria-labelledby="profileTitle">
+          <div class="profile-card">
+            <div class="avatar" aria-hidden="true">
+              <svg class="icon"><use href="#icon-user"></use></svg>
+            </div>
+            <div>
+              <p class="eyebrow">Profile</p>
+              <h2 id="profileTitle">Your memes</h2>
+              <p class="profile-line">42 credits · 8 saved memes · Paid tools</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>Credits</span>
+              <strong id="profileCredits">42</strong>
+            </div>
+            <div class="stat-card">
+              <span>Saved</span>
+              <strong id="draftCount">0</strong>
+            </div>
+            <div class="stat-card premium">
+              <span>Paid</span>
+              <strong>Try</strong>
+            </div>
+          </div>
+
+          <section class="monetize-panel" aria-label="Upgrade options">
+            <div class="panel-title">
+              <span>Upgrade options</span>
+            </div>
+            <div class="monetize-grid">
+              <button type="button">
+                <svg class="icon"><use href="#icon-megaphone"></use></svg>
+                Ads
+              </button>
+              <button type="button">
+                <svg class="icon"><use href="#icon-crown"></use></svg>
+                Paid templates
+              </button>
+              <button type="button">
+                <svg class="icon"><use href="#icon-eraser"></use></svg>
+                Remove watermark
+              </button>
+              <button type="button">
+                <svg class="icon"><use href="#icon-coins"></use></svg>
+                Buy credits
+              </button>
+            </div>
+          </section>
+
+          <section class="draft-panel" aria-label="Saved memes">
+            <div class="panel-title">
+              <span>Saved memes</span>
+              <button class="text-button" id="clearDrafts" type="button">Clear</button>
+            </div>
+            <div class="draft-list" id="draftList"><div class="empty-state">No saved memes yet. Tap save after making one.</div></div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-view-target="create">
+          <svg class="icon"><use href="#icon-plus"></use></svg>
+          Create
+        </button>
+        <button class="nav-item" type="button" data-view-target="templates">
+          <svg class="icon"><use href="#icon-grid"></use></svg>
+          Templates
+        </button>
+        <button class="nav-item" type="button" data-view-target="feed">
+          <svg class="icon"><use href="#icon-flame"></use></svg>
+          Popular
+        </button>
+        <button class="nav-item" type="button" data-view-target="profile">
+          <svg class="icon"><use href="#icon-user"></use></svg>
+          Profile
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"></path></symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z"></path><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"></path><path d="m5 13 .8 1.7L8 15.5l-2.2.8L5 18l-.8-1.7L2 15.5l2.2-.8L5 13Z"></path></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M4 21a8 8 0 0 1 16 0"></path></symbol>
+      <symbol id="icon-wand" viewBox="0 0 24 24"><path d="M15 4 4 15l5 5L20 9l-5-5Z"></path><path d="m14 5 5 5"></path><path d="M5 4v4"></path><path d="M3 6h4"></path><path d="M19 16v4"></path><path d="M17 18h4"></path></symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 20h16"></path></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"></path><path d="M4 4v4h4"></path><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"></path><path d="M20 20v-4h-4"></path></symbol>
+      <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"></path></symbol>
+      <symbol id="icon-play-rect" viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"></path><path d="m10 9 5 3-5 3V9Z"></path></symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"></path><path d="m17 10 4-3v10l-4-3"></path></symbol>
+      <symbol id="icon-square" viewBox="0 0 24 24"><path d="M5 5h14v14H5V5Z"></path></symbol>
+      <symbol id="icon-hash" viewBox="0 0 24 24"><path d="M9 3 7 21"></path><path d="m17 3-2 18"></path><path d="M4 8h17"></path><path d="M3 16h17"></path></symbol>
+      <symbol id="icon-music" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24"><path d="M18 8a3 3 0 1 0-2.8-4"></path><path d="M6 14a3 3 0 1 0 2.8 4"></path><path d="M8.7 15.2 15.3 18.8"></path><path d="M15.3 5.2 8.7 8.8"></path></symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-3.5-2.1-5.8-4.3-8.2-.6 2.3-2 3.4-3.6 4.3.4-2.6-.8-5.2-3.1-7.1.1 3.8-3 5.5-3 10.7C5 18.8 8 22 12 22Z"></path></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Z"></path><path d="M13 4h7v7h-7V4Z"></path><path d="M4 13h7v7H4v-7Z"></path><path d="M13 13h7v7h-7v-7Z"></path></symbol>
+      <symbol id="icon-megaphone" viewBox="0 0 24 24"><path d="M4 13h4l10-5v12L8 15H4v-2Z"></path><path d="M8 15 10 21"></path></symbol>
+      <symbol id="icon-crown" viewBox="0 0 24 24"><path d="m4 8 4 4 4-7 4 7 4-4-2 11H6L4 8Z"></path></symbol>
+      <symbol id="icon-eraser" viewBox="0 0 24 24"><path d="m4 15 9-9a3 3 0 0 1 4 0l3 3a3 3 0 0 1 0 4l-7 7H8l-4-5Z"></path><path d="m10 9 6 6"></path></symbol>
+      <symbol id="icon-coins" viewBox="0 0 24 24"><path d="M12 7c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3Z"></path><path d="M4 4v6c0 1.7 3.6 3 8 3s8-1.3 8-3V4"></path><path d="M4 10v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></symbol>
+    </svg>
+
+    <script src="./MemeFactory AI_files/app.js"></script>
+  
+
+</body></html>
